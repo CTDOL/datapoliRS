@@ -39,6 +39,7 @@ ultima_edicao_ia: "Claude Code"
 | Como rodo local, faço deploy e recupero? | [AMBIENTE_LOCAL](03_SUSTENTACAO/AMBIENTE_LOCAL.md) · [RUNBOOK_DEPLOY](03_SUSTENTACAO/RUNBOOK_DEPLOY.md) · [TROUBLESHOOTING](03_SUSTENTACAO/TROUBLESHOOTING.md) |
 | Qual o contrato técnico vigente? | [04_CONTRATOS_AUTO](04_CONTRATOS_AUTO/README.md) (gerado do código) |
 | Qual o plano de entrega do Balcão (requisitos, pendências, MVP)? | [PREVOO_BALCAO_MVP](03_PLANOS/PREVOO_BALCAO_MVP.md) |
+| Qual o laudo de segurança (N4) do portal e do isolamento do Balcão? | [LAUDO_N4_BALCAO_V0.3.0](03_PLANOS/LAUDO_N4_BALCAO_V0.3.0.md) |
 | Como a IA deve responder neste projeto? | [Convenção de Comunicação (modo ágil)](00_CONVENCAO_COMUNICACAO.md) |
 
 ---

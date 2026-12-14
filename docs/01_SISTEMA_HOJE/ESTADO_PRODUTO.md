@@ -30,7 +30,7 @@ ultima_edicao_ia: "Claude Code"
 
 ## 2. Próximo movimento (aguarda ordem nominal do operador)
 
-1. Declarar `BALCAO_CPF_HMAC_KEY` nos `.env` de HML e produção.
+1. Declarar `BALCAO_CPF_HMAC_KEY` nos `.env` de HML e produção. No código, a API já recusa subir fora de dev/test sem a chave (validado em dev, 2026-12-14).
 2. Promover `dev` → `hml` e validar no espelho local (`make hml-up`).
 3. Abrir PR `hml` → `main` para a `v0.3.0` com `test-backend`, `test-frontend`, `e2e` e `ensaio-deploy` verdes no mesmo SHA.
 4. A `v0.3.0` tem **gatilho N4** (superfície pública nova e mudança de isolamento multi-tenant). Emitir laudo antes do deploy, salvo dispensa expressa da Regra 7.4.1.

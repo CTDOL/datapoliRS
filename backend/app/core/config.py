@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -77,6 +78,16 @@ class AppSettings(BaseSettings):
     @property
     def cors_origins(self) -> list[str]:
         return [origin.strip() for origin in self.ALLOWED_ORIGINS.split(",") if origin.strip()]
+
+    @model_validator(mode="after")
+    def exigir_chave_hmac_do_balcao(self):
+        """Fora de desenvolvimento e de teste, a API não sobe sem a chave do HMAC do CPF (Balcão).
+        Sem a chave o CPF seria ignorado em silêncio; falhar na partida torna a falta visível."""
+        if self.ENVIRONMENT not in ("development", "test") and not self.BALCAO_CPF_HMAC_KEY:
+            raise ValueError(
+                "BALCAO_CPF_HMAC_KEY é obrigatória fora de development/test (defina no .env do ambiente)."
+            )
+        return self
 
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[3] / ".env",
