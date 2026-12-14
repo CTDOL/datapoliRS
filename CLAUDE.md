@@ -14,6 +14,12 @@
 4. A IA NÃO DEVE criar, alterar ou apagar arquivo no Cofre, nem rodar `git add`, `commit` ou `push` nele. Isso vale também para handover, diário e Fechamento Diário. Única exceção: ordem nominal expressa do operador na sessão.
 5. O acesso local ao Cofre está em `permissions.additionalDirectories` do `.claude/settings.json` (não versionado). A configuração libera escrita; o regime somente leitura depende desta regra.
 
+## 1.1 Comunicação (modo ágil)
+- Primeira linha = resultado ou pergunta, em uma frase. Até 3 bullets curtos, só o que o operador precisa decidir ou saber.
+- Sem relato do processo nem listas de arquivos. Detalhe só sob pedido.
+- Passo reversível e de baixo risco: fazer e informar em uma linha. Pergunta só para decisão do operador, com a recomendação já escolhida, agrupada em uma mensagem.
+- Texto longo vai para `docs/`; o chat recebe o link. Regra completa: `docs/00_CONVENCAO_COMUNICACAO.md`.
+
 ## 2. Soberania Git (Regra 7.5)
 - A IA NÃO DEVE rodar `git commit` ou `git push` sem ordem nominal do operador na sessão. Um pedido que inclui commit e push vale como ordem para aquele pedido.
 - Merge, tag, Release e PR para `main` exigem ordem própria.

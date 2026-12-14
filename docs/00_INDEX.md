@@ -38,6 +38,7 @@ ultima_edicao_ia: "Claude Code"
 | Por que foi construído assim? | [Índice de ADRs](02_ADRS/00_INDICE_ADRS.md) |
 | Como rodo local, faço deploy e recupero? | [AMBIENTE_LOCAL](03_SUSTENTACAO/AMBIENTE_LOCAL.md) · [RUNBOOK_DEPLOY](03_SUSTENTACAO/RUNBOOK_DEPLOY.md) · [TROUBLESHOOTING](03_SUSTENTACAO/TROUBLESHOOTING.md) |
 | Qual o contrato técnico vigente? | [04_CONTRATOS_AUTO](04_CONTRATOS_AUTO/README.md) (gerado do código) |
+| Como a IA deve responder neste projeto? | [Convenção de Comunicação (modo ágil)](00_CONVENCAO_COMUNICACAO.md) |
 
 ---
 
@@ -46,6 +47,7 @@ ultima_edicao_ia: "Claude Code"
 ```text
 docs/
 ├── 00_INDEX.md            # esta página
+├── 00_CONVENCAO_COMUNICACAO.md  # regra de resposta da IA (modo ágil)
 ├── catalog-info.yaml      # metadados de catálogo (Backstage)
 ├── 01_SISTEMA_HOJE/       # estado vivo: visão, arquitetura, estado do produto
 ├── 02_ADRS/               # decisões (append-only); índice das ADR 001–048 e novas ADRs
