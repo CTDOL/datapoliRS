@@ -72,7 +72,7 @@ migration:
 	cd backend && alembic revision -m "$(msg)"
 
 run:
-	cd backend && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+	cd backend && uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 # Testes usam banco proprio (datapoli_test), nunca o datapoli_db do dev/apresentacao.
 TEST_DATABASE_URL ?= postgresql://datapoli_user:datapoli_pass@localhost:5432/datapoli_test

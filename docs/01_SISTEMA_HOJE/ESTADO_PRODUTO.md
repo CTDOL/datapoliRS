@@ -66,7 +66,7 @@ ultima_edicao_ia: "Claude Code"
 | R7 | `backend/requirements.txt` sem teto de versão (quebrou o CI com FastAPI 0.162) | Diário 024 | — |
 | R8 | ADR 044 (n8n) e ADR 045 (Resend) ainda `Proposto` | Índice de ADRs | — |
 | R9 | Fim do Regime de Protótipo em 2027-01-22 | Regra 7.4.1 | Deploy sem laudo N4 após a data |
-| R10 | Drift: `make run` sobe o uvicorn no host com `--host 0.0.0.0` (`Makefile:75`), contra o confinamento em `127.0.0.1` | Conferido em 2026-12-14 | — (corrigir em PR próprio) |
+| R10 | ~~Drift: `make run` subia o uvicorn no host com `--host 0.0.0.0` (`Makefile:75`)~~ Corrigido em 2026-12-14 para `127.0.0.1` | PR #43 | — |
 
 ---
 
