@@ -43,10 +43,10 @@ Testes existentes cobrem fluxo, isolamento, portal, schema, limite e comutador d
 | P2 | Emitir laudo N4 antes do deploy: superfície pública nova (portal) e mudança de isolamento multi-tenant | Governança | Deploy na `main` |
 | P3 | Promover `dev` → `hml`, validar no espelho local e abrir PR `hml` → `main` com `test-backend`, `test-frontend`, `e2e` e `ensaio-deploy` verdes no mesmo SHA | Entrega | Deploy |
 | P4 | ~~Conferir que o valor fixo de CI para `BALCAO_CPF_HMAC_KEY` no workflow de produção não chega ao ambiente real~~ **Resolvido em dev (2026-12-14):** o valor fixo aparece só no `env` dos jobs de teste de `deploy-producao.yml` (linhas 98 e 204); o job de deploy não o define, e a produção lê `.env.prod` na VPS. | Segurança | — |
-| P5 | R1: backup off-site automatizado (hoje só snapshot pré-deploy) | Risco aberto | Entrada de dado real |
+| P5 | R1: backup off-site. Código e teste prontos em dev; falta o operador configurar o destino e rodar o teste de restauração (`BACKUP_OFFSITE.md`) | Operação | Entrada de dado real |
 | P6 | R2: isolamento multi-tenant só no código, sem RLS; cobrir com testes negativos (já há `test_balcao_isolamento.py`) | Risco aberto | Nada imediato |
-| P7 | R4: telefone e e-mail de lideranças em texto claro | Risco aberto | Entrada de dado real |
-| P8 | R5: enquadramento LGPD do cadastro de lideranças | Decisão jurídica | Entrada de dado real |
+| P7 | R4: fase Expand cifrada em dev. Falta o backfill em HML e produção e as fases Transition e Contract (`R4_CIFRA_CONTATOS_LIDERANCAS.md`) | Operação | Entrada de dado real |
+| P8 | R5: rascunho pronto (`LGPD_LIDERANCAS_ENQUADRAMENTO.md`). Falta validação jurídica | Decisão jurídica | Entrada de dado real |
 | P9 | Fim do regime de protótipo em 2027-01-22 (Regra 7.4.1) | Prazo | Deploy sem laudo N4 após a data |
 
 > [!success] Divergência resolvida em 2026-12-14

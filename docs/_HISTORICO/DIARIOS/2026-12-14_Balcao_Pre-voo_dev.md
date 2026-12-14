@@ -19,3 +19,10 @@ ultima_edicao_ia: "Claude Code"
 ## 🔗 Conexões & Grafo
 - [Pré-voo do Balcão](../../03_PLANOS/PREVOO_BALCAO_MVP.md)
 - [Laudo N4](../../03_PLANOS/LAUDO_N4_BALCAO_V0.3.0.md)
+
+## Atualização da mesma sessão (pedido da coordenação)
+
+- Adequação · Etapa 4 — R4 fase Expand: colunas cifradas, escrita dupla e leitura cifrada com volta ao claro (dev).
+- Adequação · Etapa 5 — R1: backup off-site com conferência de tamanho e retenção, teste de restauração e workflow manual (dev).
+- Adequação · Etapa 6 — R5: rascunho LGPD, dado sensível com consentimento específico (dev). Validação jurídica pendente.
+- Testes novos sem banco: `test_contatos_cifrados.py` e `test_config_balcao_chave.py` (14 casos, com prova de mutação). Suíte de banco não rodou aqui.

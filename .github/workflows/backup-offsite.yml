@@ -1,0 +1,36 @@
+# Backup off-site do Postgres de produção (R1). Só manual: workflow_dispatch.
+# Não há agenda: a periodicidade é decisão do operador (cron na VPS ou disparo manual).
+# O script roda na VPS pelo stdin; a configuração do destino fica no .backup.env da VPS.
+name: Backup off-site (produção)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: Backup off-site
+    runs-on: ubuntu-latest
+    environment: producao
+    env:
+      VPS_DEPLOY_PATH: ${{ vars.VPS_DEPLOY_PATH || '/opt/datapolirs' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar chave SSH e known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/vps_deploy_key
+          chmod 600 ~/.ssh/vps_deploy_key
+          ssh-keyscan -H "${{ secrets.VPS_SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Executar backup na VPS
+        env:
+          VPS: ${{ secrets.VPS_SSH_USER }}@${{ secrets.VPS_SSH_HOST }}
+        run: |
+          ssh -i ~/.ssh/vps_deploy_key "$VPS" bash -s -- "$VPS_DEPLOY_PATH" \
+            < deploy/producao/backup_offsite.sh 2>&1 | tee backup.log
+          grep -q "^BACKUP_OFFSITE_OK " backup.log || { echo "Backup sem prova de conclusão."; exit 1; }

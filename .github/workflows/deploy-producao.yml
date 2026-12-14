@@ -96,6 +96,7 @@ jobs:
       REDIS_URL: redis://localhost:6379/0
       SECRET_KEY: ci-only-secret-not-for-production
       BALCAO_CPF_HMAC_KEY: ci-only-balcao-hmac-key-not-for-production
+      CONTATOS_CHAVE_CIFRA: Y2ktb25seS1jb250YXRvcy1jaWZyYS1ub3QtcHJvZCE=
       ALLOWED_ORIGINS: http://localhost:3000
       ADMIN_EMAIL: operador@campanha.com.br
       ADMIN_PASSWORD: admin123
@@ -202,6 +203,7 @@ jobs:
       REDIS_URL: redis://localhost:6379/0
       SECRET_KEY: ci-only-secret-not-for-production
       BALCAO_CPF_HMAC_KEY: ci-only-balcao-hmac-key-not-for-production
+      CONTATOS_CHAVE_CIFRA: Y2ktb25seS1jb250YXRvcy1jaWZyYS1ub3QtcHJvZCE=
       ALLOWED_ORIGINS: http://127.0.0.1:3000
       ADMIN_EMAIL: operador@campanha.com.br
       ADMIN_PASSWORD: admin123

@@ -4,6 +4,7 @@ import logging
 from typing import List, Optional, Dict, Any
 import asyncpg
 from app.schemas.leadership import LiderancaCreate, LiderancaUpdate
+from app.core.cifra_contatos import cifrarContato, decifrarContato
 
 logger = logging.getLogger("CabinetRepository")
 
@@ -11,12 +12,17 @@ logger = logging.getLogger("CabinetRepository")
 # municípios (essa é tratada à parte via tb_gabinete_lideranca_municipios).
 _SIMPLE_FIELDS = ("nm_completo", "nr_telefone", "ds_email", "tp_influencia", "ds_observacoes", "is_ativo", "ds_foto_url")
 
+# Contatos com forma cifrada em repouso (R4). Ver app/core/cifra_contatos.py.
+CAMPOS_CIFRADOS = ("nr_telefone", "ds_email")
+
 _SELECT_COLUMNS = """
     l.id_lideranca,
     l.tenant_id,
     l.nm_completo,
     l.nr_telefone,
     l.ds_email,
+    l.nr_telefone_cifrado,
+    l.ds_email_cifrado,
     l.tp_influencia,
     l.ds_observacoes,
     l.is_ativo,
@@ -45,10 +51,19 @@ _SELECT_COLUMNS = """
 
 
 def _parseMunicipiosJson(record: Dict[str, Any]) -> Dict[str, Any]:
-    """asyncpg devolve json_agg como texto (sem codec de jsonb configurado) — decodifica antes do Pydantic ver."""
+    """asyncpg devolve json_agg como texto (sem codec de jsonb configurado) — decodifica antes do Pydantic ver.
+
+    Contatos: prefere a forma cifrada e cai para a em claro se o token não confere (R4, fase Expand).
+    As colunas cifradas saem do dict: o contrato da API não as conhece.
+    """
     row = dict(record)
     if isinstance(row.get("municipios"), str):
         row["municipios"] = json.loads(row["municipios"])
+    for campo in ("nr_telefone", "ds_email"):
+        cifrado = row.pop(f"{campo}_cifrado", None)
+        decifrado = decifrarContato(cifrado)
+        if decifrado is not None:
+            row[campo] = decifrado
     return row
 
 
@@ -83,9 +98,10 @@ class CabinetRepository:
         query = """
             INSERT INTO tb_gabinete_liderancas (
                 tenant_id, nm_completo, nr_telefone,
-                ds_email, tp_influencia, ds_observacoes, is_ativo
+                ds_email, tp_influencia, ds_observacoes, is_ativo,
+                nr_telefone_cifrado, ds_email_cifrado
             )
-            VALUES ($1, $2, $3, $4, $5, $6, $7)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
             RETURNING id_lideranca;
         """
         try:
@@ -98,7 +114,9 @@ class CabinetRepository:
                     payload.ds_email,
                     payload.tp_influencia,
                     payload.ds_observacoes,
-                    payload.is_ativo
+                    payload.is_ativo,
+                    cifrarContato(payload.nr_telefone),
+                    cifrarContato(payload.ds_email),
                 )
                 leadershipId = record["id_lideranca"]
                 await CabinetRepository._setMunicipios(connection, leadershipId, payload.municipios)
@@ -239,6 +257,11 @@ class CabinetRepository:
                         updateFields.append(f"{fieldName} = ${paramIndex}")
                         params.append(fieldValue)
                         paramIndex += 1
+                        if fieldName in CAMPOS_CIFRADOS:
+                            # Expand: a forma em claro e a cifrada andam juntas até a fase Contract.
+                            updateFields.append(f"{fieldName}_cifrado = ${paramIndex}")
+                            params.append(cifrarContato(fieldValue))
+                            paramIndex += 1
 
                     setClause = ", ".join(updateFields)
                     result = await connection.execute(

@@ -57,11 +57,11 @@ ultima_edicao_ia: "Claude Code"
 
 | # | Risco / dívida | Origem | Bloqueia |
 | :--- | :--- | :--- | :--- |
-| R1 | Sem backup off-site automatizado na VPS; só snapshot pré-deploy | ADR 029 | Entrada de dado real |
+| R1 | ~~Sem backup off-site automatizado~~ Script e workflow manual prontos em dev (2026-12-14). Falta o operador configurar o destino e rodar o teste de restauração | ADR 029, `BACKUP_OFFSITE.md` | Entrada de dado real até o teste de restauração |
 | R2 | Isolamento multi-tenant só no código, sem RLS; FKs sem `tenant_id` | Revisão 2026-10-24, achado M6 | Nada imediato; cobertura por testes negativos |
 | R3 | Sessão sem revogação no servidor (JWT vale 1 h) | ADR 035 | — |
-| R4 | Telefone e e-mail de lideranças em texto claro | DOC 003 §5 | Entrada de dado real |
-| R5 | Enquadramento LGPD do cadastro de lideranças (dado possivelmente sensível) | DOC 003 §5 | Decisão do operador com o jurídico |
+| R4 | Telefone e e-mail: fase Expand cifrada em dev (2026-12-14), backfill e Contract pendentes | DOC 003 §5, `R4_CIFRA_CONTATOS_LIDERANCAS.md` | Entrada de dado real até o backfill |
+| R5 | Rascunho de enquadramento pronto (`LGPD_LIDERANCAS_ENQUADRAMENTO.md`); falta validação jurídica | DOC 003 §5 | Validação jurídica antes de dado real |
 | R6 | Checks `e2e` e `ensaio-deploy` fora da proteção de branch da `main` (conferido em 2026-10-25) | DOC 005 §4.C | — |
 | R7 | `backend/requirements.txt` sem teto de versão (quebrou o CI com FastAPI 0.162) | Diário 024 | — |
 | R8 | ADR 044 (n8n) e ADR 045 (Resend) ainda `Proposto` | Índice de ADRs | — |

@@ -43,7 +43,7 @@ make etl-comparecimento ano=2022
 | PostgreSQL | `127.0.0.1:5432` (`make db-shell`) |
 | Redis | `127.0.0.1:6379` |
 
-Variáveis obrigatórias: ver `.env.example`. As críticas são `SECRET_KEY`, `DATABASE_URL`, `REDIS_URL`, `ADMIN_*`, `BALCAO_CPF_HMAC_KEY` (a API não sobe sem ela) e `GEOIPUPDATE_*`.
+Variáveis obrigatórias: ver `.env.example`. As críticas são `SECRET_KEY`, `DATABASE_URL`, `REDIS_URL`, `ADMIN_*`, `BALCAO_CPF_HMAC_KEY` e `CONTATOS_CHAVE_CIFRA` (a API não sobe fora de dev/test sem elas) e `GEOIPUPDATE_*`.
 
 ---
 

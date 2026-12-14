@@ -60,6 +60,10 @@ class AppSettings(BaseSettings):
     # Balcão Inteligente. A chave do HMAC do CPF vem só do ambiente (nunca do código) e sem ela o CPF
     # não é extraído nem gravado. Provedor de IA vazio = IA desligada; nenhum provedor real é embutido.
     BALCAO_CPF_HMAC_KEY: str = ""
+
+    # Telefone e e-mail de lideranças são cifrados em repouso (Fernet). Chave só do ambiente.
+    # Gerar: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+    CONTATOS_CHAVE_CIFRA: str = ""
     BALCAO_IA_PROVIDER: str = ""
     BALCAO_IA_MODEL: str = ""
     BALCAO_IA_API_KEY: str = ""
@@ -86,6 +90,15 @@ class AppSettings(BaseSettings):
         if self.ENVIRONMENT not in ("development", "test") and not self.BALCAO_CPF_HMAC_KEY:
             raise ValueError(
                 "BALCAO_CPF_HMAC_KEY é obrigatória fora de development/test (defina no .env do ambiente)."
+            )
+        return self
+
+    @model_validator(mode="after")
+    def exigir_chave_de_cifra_dos_contatos(self):
+        """Fora de desenvolvimento e de teste, a API não sobe sem a chave que cifra telefone e e-mail."""
+        if self.ENVIRONMENT not in ("development", "test") and not self.CONTATOS_CHAVE_CIFRA:
+            raise ValueError(
+                "CONTATOS_CHAVE_CIFRA é obrigatória fora de development/test (defina no .env do ambiente)."
             )
         return self
 

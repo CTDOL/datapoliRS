@@ -55,6 +55,7 @@ POSTGRES_PASSWORD=$(openssl rand -hex 16)
 POSTGRES_DB=ensaio
 SECRET_KEY=$(openssl rand -hex 32)
 BALCAO_CPF_HMAC_KEY=$(openssl rand -hex 32)
+CONTATOS_CHAVE_CIFRA=$(openssl rand -base64 32 | tr '+/' '-_')
 ADMIN_PASSWORD=$(openssl rand -hex 16)
 ADMIN_EMAIL=ensaio@invalid.local
 APP_DOMAIN=ensaio.invalid

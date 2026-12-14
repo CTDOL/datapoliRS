@@ -8,37 +8,42 @@ ultima_edicao_ia: "Claude Code"
 # Handover · Pendências do Balcão em dev · 2026-12-14
 
 > [!tldr] Resumo Executivo
-> - **Achado:** o código e a doc do Balcão estão alinhados na `dev`. Restam ações de operador (chaves reais, decisões de risco) e a execução da suíte na CI.
-> - **Recomendação:** o operador segue a lista da seção 2 antes de qualquer dado real. Nada foi a `hml` ou `main`.
-> - **Ação concreta:** ver a seção 2.
+> - **Achado:** R1, R4, R5 e a divergência da chave do CPF estão tratados em código e doc na `dev`. Falta o operador: chaves reais, destino do backup, backfill, validação jurídica e assinatura do laudo.
+> - **Recomendação:** nenhum dado real de liderança antes de R4 (backfill), R1 (teste de restauração) e R5 (validação jurídica).
+> - **Ação concreta:** ver a seção 2. Nada foi a `hml` nem à `main`.
 
 ## 1. Feito na dev
 
 | Item | Resultado | Onde |
 | :--- | :--- | :--- |
-| P4 (CI x produção) | Conferido: sem vazamento para o deploy | `PREVOO_BALCAO_MVP.md` |
-| Divergência doc x código da chave | Código agora recusa partida fora de dev/test sem chave | `backend/app/core/config.py`, `backend/tests/test_config_balcao_chave.py` |
-| Laudo N4 | Rascunho com evidência; parecer pendente | `docs/03_PLANOS/LAUDO_N4_BALCAO_V0.3.0.md` |
-| Estado do produto | Item 1 atualizado | `docs/01_SISTEMA_HOJE/ESTADO_PRODUTO.md` |
+| P4 (CI x produção) | Sem vazamento para o deploy | `03_PLANOS/PREVOO_BALCAO_MVP.md` |
+| Chave do CPF | API recusa subir fora de dev/test sem ela (teste com prova de mutação) | `backend/app/core/config.py`, `backend/tests/test_config_balcao_chave.py` |
+| R4 (fase Expand) | Colunas cifradas, escrita dupla, leitura cifrada com volta ao claro, backfill pronto | `backend/alembic/versions/ab12cd34ef56_*`, `backend/app/core/cifra_contatos.py`, `backend/app/repositories/cabinet_repository.py`, `backend/scripts/cifrar_contatos_liderancas.py`, `backend/tests/test_contatos_cifrados.py` |
+| R1 (backup off-site) | Script de envio com conferência, teste de restauração e workflow manual | `deploy/producao/backup_offsite.sh`, `deploy/producao/teste_restauracao_backup.sh`, `.github/workflows/backup-offsite.yml`, `03_SUSTENTACAO/BACKUP_OFFSITE.md` |
+| R5 (LGPD) | Rascunho com a opção mais segura: dado sensível, consentimento específico | `03_PLANOS/LGPD_LIDERANCAS_ENQUADRAMENTO.md` |
+| Laudo N4 | Rascunho com evidência; parecer pendente | `03_PLANOS/LAUDO_N4_BALCAO_V0.3.0.md` |
 
-## 2. Só o operador pode fazer
+## 2. Só o operador pode fazer (uma linha cada)
 
-1. **Gerar e declarar a chave real (P1)** no `.env` de HML e no `.env.prod` da VPS: `openssl rand -hex 32`. Não colar a chave no chat nem no repo. Recomendação: fazer antes de qualquer subida da `v0.3.0`.
-2. **Backup off-site (R1):** recomendação: aceitar o risco para o protótipo e bloquear só a entrada de dado real até existir backup externo.
-3. **Telefone e e-mail em texto claro (R4):** recomendação: cifrar em migração própria (Expand → Transition → Contract) antes de qualquer dado real. Não foi feito nesta entrega.
-4. **LGPD de lideranças (R5):** decisão jurídica com o jurídico. Recomendação: sem dado real até o parecer.
-5. **Parecer do laudo N4 (P2):** só após a CI verde no SHA do PR. Assinar o laudo.
+1. **Chaves reais (P1):** gerar `BALCAO_CPF_HMAC_KEY` e `CONTATOS_CHAVE_CIFRA` e pôr nos `.env` de HML e no `.env.prod` da VPS. Guardar cópia offline: perder a chave de cifra torna os contatos ilegíveis.
+2. **Backup (R1):** configurar `rclone` e `.backup.env` na VPS, rodar o workflow manual e fazer o teste de restauração. Recomendação: fazer antes de qualquer dado real.
+3. **Backfill (R4):** rodar `python -m scripts.cifrar_contatos_liderancas --dry-run` e depois sem `--dry-run`, em HML primeiro. Recomendação: só depois do passo 2.
+4. **LGPD (R5):** levar `LGPD_LIDERANCAS_ENQUADRAMENTO.md` ao jurídico. Recomendação: sem dado real até a resposta.
+5. **Laudo N4 (P2):** assinar só depois que a CI verde no SHA do PR.
 
 ## 3. Não verificado
 
-- Suíte `test_balcao_*` e e2e não rodaram aqui (PostGIS não carregou no Postgres local). A CI do PR é a evidência.
+- Suíte `test_balcao_*`, e2e e a suíte de lideranças não rodaram aqui (PostGIS indisponível). A CI do PR é a evidência.
+- Backup e teste de restauração não rodaram contra VPS nem Docker real.
 
-## 4. Riscos que continuam abertos
+## 4. Próximas fases do R4 (dev, depois do deploy)
 
-- R2 (isolamento sem RLS): coberto só por testes negativos.
-- P9: regime de protótipo termina em 2027-01-22.
+- **Transition:** exportação lê a forma cifrada. Confirmar que o backfill cobriu tudo.
+- **Contract:** remover as colunas em claro. Só após dois deploys estáveis e backup testado. Exige ordem nominal.
 
 ## 🔗 Conexões & Grafo
 - [Pré-voo do Balcão](../../03_PLANOS/PREVOO_BALCAO_MVP.md)
 - [Laudo N4](../../03_PLANOS/LAUDO_N4_BALCAO_V0.3.0.md)
-- [Estado do Produto](../../01_SISTEMA_HOJE/ESTADO_PRODUTO.md)
+- [Cifra de contatos (R4)](../../03_PLANOS/R4_CIFRA_CONTATOS_LIDERANCAS.md)
+- [Backup off-site (R1)](../../03_SUSTENTACAO/BACKUP_OFFSITE.md)
+- [LGPD (R5)](../../03_PLANOS/LGPD_LIDERANCAS_ENQUADRAMENTO.md)
