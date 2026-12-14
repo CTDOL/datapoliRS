@@ -63,4 +63,5 @@ Os testes (`test-backend` e `test-frontend`) rodam em push e PR para `dev`, `hml
 
 ## 📚 Documentação complementar
 
-- [Geolocalização de IPs (MaxMind GeoLite2)](docs/GEOLOCALIZACAO_MAXMIND.md): base local, credenciais, comandos e atribuição obrigatória.
+- [Documentação do projeto](docs/00_INDEX.md): porta de entrada (visão, arquitetura, estado do produto, ADRs, ambiente local e deploy).
+- [Geolocalização de IPs (MaxMind GeoLite2)](docs/03_SUSTENTACAO/GEOLOCALIZACAO_MAXMIND.md): base local, credenciais, comandos e atribuição obrigatória.

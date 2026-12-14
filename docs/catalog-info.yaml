@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: datapolirs
+  title: DataPoliRS
+  description: "Sistema DataPoliRS (ecossistema CTDOL — ADR 059). Inteligência territorial e eleitoral do RS, gestão por gabinete e Balcão Inteligente."
+  annotations:
+    github.com/project-slug: CTDOL/datapoliRS
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - ctdol
+    - adr-059
+    - fastapi
+    - nextjs
+    - postgis
+spec:
+  owner: ctdol-platform
+  lifecycle: production
