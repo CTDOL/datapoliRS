@@ -78,3 +78,4 @@ ultima_edicao_ia: "Claude Code"
 | 2026-11-13 | Lacre ONDA 1 (baseline `v0.2.2`) |
 | 2026-11-14 | Lacre ONDA 2 em `dev` @ `08008eb`, CI verde |
 | 2026-12-14 | Emancipação: `docs/` vira SSoT viva; Cofre vira histórico somente leitura |
+| 2026-12-14 | Pendências do Balcão tratadas em dev (`a0f7e0a`, `a2bc42c`); handover de encerramento em `ZONAS_DE_POUSO/OUTPUTs_CLAUDE/` |
